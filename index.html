@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>StudioFacile 📚</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body[data-theme="pastello"]{--bg:linear-gradient(135deg,#fef3f8 0%,#f0f4ff 50%,#f0fdf4 100%);--card:#fff;--card2:#faf5ff;--text:#2d1b69;--muted:#7c6ba8;--accent:#8b5cf6;--accent2:#ec4899;--accent3:#06b6d4;--header:linear-gradient(135deg,#8b5cf6,#ec4899);--header-text:#fff;--shadow:0 4px 20px rgba(139,92,246,.12);--border:#ede9fe;--btn-text:#fff}
+  body[data-theme="notte"]{--bg:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);--card:#1e293b;--card2:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--accent3:#f472b6;--header:linear-gradient(135deg,#1e293b,#334155);--header-text:#fff;--shadow:0 4px 20px rgba(0,0,0,.3);--border:#334155;--btn-text:#0f172a}
+  body[data-theme="oceano"]{--bg:linear-gradient(135deg,#e0f2fe 0%,#bae6fd 50%,#a5f3fc 100%);--card:#fff;--card2:#f0f9ff;--text:#0c4a6e;--muted:#0369a1;--accent:#0ea5e9;--accent2:#06b6d4;--accent3:#14b8a6;--header:linear-gradient(135deg,#0284c7,#06b6d4);--header-text:#fff;--shadow:0 4px 20px rgba(14,165,233,.15);--border:#bae6fd;--btn-text:#fff}
+  body[data-theme="foresta"]{--bg:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 50%,#fef9c3 100%);--card:#fff;--card2:#f0fdf4;--text:#14532d;--muted:#166534;--accent:#10b981;--accent2:#84cc16;--accent3:#f59e0b;--header:linear-gradient(135deg,#059669,#84cc16);--header-text:#fff;--shadow:0 4px 20px rgba(16,185,129,.15);--border:#d1fae5;--btn-text:#fff}
+  body[data-theme="tramonto"]{--bg:linear-gradient(135deg,#fef3c7 0%,#fed7aa 50%,#fecaca 100%);--card:#fff;--card2:#fff7ed;--text:#7c2d12;--muted:#9a3412;--accent:#f97316;--accent2:#ef4444;--accent3:#ec4899;--header:linear-gradient(135deg,#ea580c,#ec4899);--header-text:#fff;--shadow:0 4px 20px rgba(249,115,22,.18);--border:#fed7aa;--btn-text:#fff}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(3deg)}}
+  @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);background-attachment:fixed;color:var(--text);min-height:100vh;padding-bottom:90px;animation:fadeIn .4s ease;transition:background .5s ease}
+  header{position:sticky;top:0;z-index:100;background:var(--header);background-size:200% 200%;animation:gradientShift 8s ease infinite;padding:16px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+  header h1{font-size:21px;font-weight:800;color:var(--header-text);letter-spacing:.3px}
+  .back-btn{background:rgba(255,255,255,.25);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(10px)}
+  .back-btn.show{display:flex}.back-btn:active{transform:scale(.9)}
+  main{padding:20px;max-width:900px;margin:0 auto}
+  .search-box{width:100%;padding:15px 18px;border-radius:16px;background:var(--card);border:2px solid transparent;color:var(--text);font-size:15px;margin-bottom:20px;box-shadow:var(--shadow);transition:all .2s}
+  .search-box::placeholder{color:var(--muted)}.search-box:focus{outline:none;border-color:var(--accent)}
+  .home-grid{display:grid;gap:16px}
+  .subject-card{background:var(--card);border-radius:22px;padding:24px;cursor:pointer;border:2px solid transparent;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:all .3s;animation:fadeIn .5s ease backwards}
+  .subject-card:nth-child(1){animation-delay:.05s}.subject-card:nth-child(2){animation-delay:.1s}.subject-card:nth-child(3){animation-delay:.15s}.subject-card:nth-child(4){animation-delay:.2s}
+  .subject-card:active{transform:scale(.97)}
+  .subject-card .icon{font-size:44px;margin-bottom:12px;display:inline-block;animation:float 3s ease-in-out infinite}
+  .subject-card h2{font-size:22px;margin-bottom:4px;color:var(--text);font-weight:800}
+  .subject-card p{color:var(--muted);font-size:14px;line-height:1.4}
+  .subject-card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));transition:width .3s}
+  .subject-card .count{position:absolute;top:20px;right:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btn-text);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px}
+  .topic-list{display:flex;flex-direction:column;gap:10px}
+  .topic-item{background:var(--card);border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 12%,transparent);transition:all .2s;border-left:3px solid transparent;animation:slideIn .3s ease backwards}
+  .topic-item:active{transform:scale(.98);border-left-color:var(--accent);background:var(--card2)}
+  .topic-item .title{font-size:16px;font-weight:600;color:var(--text)}
+  .topic-item .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .topic-item .arrow{color:var(--accent);font-size:20px;font-weight:700}
+  .content-card{background:var(--card);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);animation:fadeIn .4s ease backwards}
+  .content-card h3{font-size:17px;margin-bottom:12px;color:var(--accent);display:flex;align-items:center;gap:8px;font-weight:800}
+  .content-card p{line-height:1.7;color:var(--text);font-size:15px}
+  .content-card .note{font-size:13px;color:var(--muted);margin-top:10px;padding:10px 12px;background:var(--card2);border-radius:10px}
+  table.decl{width:100%;border-collapse:collapse;margin-top:8px}
+  table.decl th,table.decl td{padding:10px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}
+  table.decl th{color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase}
+  table.decl td{color:var(--text)}
+  .formula{background:var(--card2);border-radius:14px;padding:16px;margin:10px 0;font-family:'Courier New',monospace;font-size:16px;text-align:center;color:var(--accent);font-weight:700;border-left:4px solid var(--accent)}
+  .formula-desc{font-size:14px;color:var(--text);line-height:1.6;margin-top:8px}
+  .fav-btn{background:none;border:none;font-size:24px;cursor:pointer;margin-left:8px;transition:transform .2s}
+  .fav-btn:active{transform:scale(1.3) rotate(15deg)}
+  .fav-btn.on{filter:drop-shadow(0 0 8px #fbbf24);animation:bounce .5s ease}
+  nav.bottom{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -4px 20px color-mix(in srgb,var(--accent) 10%,transparent)}
+  nav.bottom button{background:none;border:none;color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;transition:all .2s;border-radius:12px;position:relative}
+  nav.bottom button .nav-icon{font-size:21px;transition:transform .2s}
+  nav.bottom button.active{color:var(--accent)}
+  nav.bottom button.active .nav-icon{transform:scale(1.15);animation:pop .3s ease}
+  nav.bottom button.active::after{content:'';position:absolute;bottom:0;width:18px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;animation:pop .3s ease}
+  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
+  .help-card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);animation:fadeIn .4s ease backwards}
+  .help-card h3{font-size:16px;margin-bottom:8px;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:8px}
+  .help-card p{font-size:14px;color:var(--text);line-height:1.5}
+  .help-input{width:100%;padding:13px 16px;border-radius:12px;background:var(--card2);border:2px solid transparent;color:var(--text);font-size:15px;margin-bottom:10px;font-family:inherit;transition:all .2s}
+  .help-input:focus{outline:none;border-color:var(--accent);background:var(--card)}
+  textarea.help-input{min-height:100px;resize:vertical}
+  .btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btn-text);border:none;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .btn.secondary{background:var(--card2);color:var(--text);box-shadow:none}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
+  .result-box{background:var(--card2);border-radius:14px;padding:16px;margin-top:12px;border-left:4px solid var(--accent3);font-size:14px;line-height:1.7;white-space:pre-wrap;color:var(--text);animation:pop .3s ease}
+  .result-box.error{border-left-color:#ef4444;background:#fef2f2;color:#7f1d1d}
+  .ai-output{background:var(--card2);border-radius:14px;padding:16px;margin-top:12px;font-size:14px;line-height:1.7;color:var(--text);white-space:pre-wrap;animation:pop .3s ease;border-left:4px solid var(--accent)}
+  .loading{text-align:center;padding:24px;color:var(--accent);font-size:14px;font-weight:600}
+  .loading::after{content:'';display:inline-block;width:14px;height:14px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin-left:8px;vertical-align:middle}
+  .key-banner{background:var(--card2);border:2px solid var(--accent);border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:13px;color:var(--text);font-weight:500}
+  .key-banner a{color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:700}
+  .year-tag{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btn-text);font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:middle}
+  .tag-ai{display:inline-block;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:middle;animation:pulse 2s ease infinite}
+  .page-title{font-size:20px;margin-bottom:16px;color:var(--text);font-weight:800;display:flex;align-items:center;gap:10px}
+  .page-title .emoji{font-size:26px;animation:float 2s ease-in-out infinite}
+  .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+  .theme-card{border-radius:16px;padding:16px;cursor:pointer;border:3px solid transparent;transition:all .2s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .theme-card:active{transform:scale(.97)}.theme-card.active{border-color:var(--accent)}
+  .theme-card .theme-name{font-size:14px;font-weight:700;margin-bottom:8px}
+  .theme-card .theme-preview{display:flex;gap:6px}
+  .theme-card .dot{width:22px;height:22px;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+  .theme-card .check{position:absolute;top:8px;right:8px;font-size:20px}
+  .theme-card[data-t="pastello"]{background:linear-gradient(135deg,#fef3f8,#f0f4ff)}.theme-card[data-t="pastello"] .theme-name{color:#2d1b69}
+  .theme-card[data-t="notte"]{background:linear-gradient(135deg,#0f172a,#1e293b)}.theme-card[data-t="notte"] .theme-name{color:#f1f5f9}
+  .theme-card[data-t="oceano"]{background:linear-gradient(135deg,#e0f2fe,#a5f3fc)}.theme-card[data-t="oceano"] .theme-name{color:#0c4a6e}
+  .theme-card[data-t="foresta"]{background:linear-gradient(135deg,#ecfdf5,#fef9c3)}.theme-card[data-t="foresta"] .theme-name{color:#14532d}
+  .theme-card[data-t="tramonto"]{background:linear-gradient(135deg,#fef3c7,#fecaca)}.theme-card[data-t="tramonto"] .theme-name{color:#7c2d12}
+  /* CHAT */
+  .chat-wrap{display:flex;flex-direction:column;gap:12px;min-height:60vh}
+  .chat-msg{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.6;max-width:85%;white-space:pre-wrap;animation:fadeIn .3s ease}
+  .chat-msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btn-text);border-bottom-right-radius:4px}
+  .chat-msg.ai{align-self:flex-start;background:var(--card);color:var(--text);box-shadow:var(--shadow);border-bottom-left-radius:4px}
+  .chat-input-row{display:flex;gap:8px;position:sticky;bottom:70px;background:var(--bg);padding:8px 0;z-index:50}
+  .chat-input-row input{flex:1;margin:0}
+  .chat-input-row button{padding:12px 16px;border-radius:12px}
+</style>
+</head>
+<body data-theme="pastello">
+<header>
+  <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
+  <h1>Studio<span>Facile</span> ✨</h1>
+</header>
+<main id="app"></main>
+<nav class="bottom" id="bottomNav">
+  <button data-view="home" class="active" onclick="nav('home')"><span class="nav-icon">🏠</span>Home</button>
+  <button data-view="chat" onclick="nav('chat')"><span class="nav-icon">💬</span>Chat</button>
+  <button data-view="help" onclick="nav('help')"><span class="nav-icon">🤖</span>Aiuto</button>
+  <button data-view="studio" onclick="nav('studio')"><span class="nav-icon">📚</span>Studio</button>
+  <button data-view="settings" onclick="nav('settings')"><span class="nav-icon">⚙️</span>Setup</button>
+</nav>
+<script>
+
+// ==================== TEMA ====================
+function getTheme(){return localStorage.getItem('sf_theme')||'pastello'}
+function setTheme(t){localStorage.setItem('sf_theme',t);document.body.setAttribute('data-theme',t)}
+function applyTheme(){document.body.setAttribute('data-theme',getTheme())}
+applyTheme();
+
+// ==================== API ====================
+function getKey(){return localStorage.getItem('sf_key')||''}
+function setKey(k){localStorage.setItem('sf_key',k)}
+function hasKey(){return getKey().length>10}
+function getModel(){return localStorage.getItem('sf_model')||'gemini-2.0-flash-lite'}
+function setModel(m){localStorage.setItem('sf_model',m)}
+
+async function callGemini(prompt, systemPrompt, history){
+  const key = getKey();
+  if(!key) throw new Error('Nessuna chiave API. Vai su Setup.');
+  const model = getModel();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+  let contents = [];
+  if(history && history.length>0){
+    contents = history.map(h=>({role:h.role,parts:[{text:h.text}]}));
+  }
+  contents.push({role:'user',parts:[{text:prompt}]});
+  const body = { contents, generationConfig:{temperature:0.7, maxOutputTokens:2048} };
+  if(systemPrompt) body.systemInstruction = { parts:[{text:systemPrompt}] };
+  const res = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(res.status===429) throw new Error('Quota esaurita per oggi. Riprova domani o cambia modello in Setup.');
+  if(!res.ok){ const err=await res.text(); throw new Error(`Errore API (${res.status}): ${err.substring(0,200)}`); }
+  const data = await res.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if(!text) throw new Error('Risposta vuota');
+  return text;
+}
+
+// ==================== DATI ====================
+const DATA = {
+latino:{name:"Latino",icon:"📜",desc:"Declinazioni, coniugazioni, sintassi, cultura",sections:[
+  {id:"decl",title:"Declinazioni",sub:"Tutte le regole, tutti i gruppi",items:[
+    {id:"decl1",title:"I Declinazione",sub:"rosa, -ae",anno:1,type:"declensione",
+      table:{title:"Prima Declinazione — rosa, rosae",rows:[["nom","Nominativo","rosa","rosae"],["gen","Genitivo","rosae","rosarum"],["dat","Dativo","rosae","rosis"],["acc","Accusativo","rosam","rosas"],["voc","Vocativo","rosa","rosae"],["abl","Ablativo","rosa","rosis"]],
+      note:"Gen. e dat. sing. -ae; gen. pl. -arum; abl. pl. -is."},
+      regole:["Femminili in -a + pochi maschili (poeta, nauta).","Gen. pl. -arum; dat./abl. pl. -is.","Voc. sing. -a = nom.","Nessun neutro."]},
+    {id:"decl2",title:"II Declinazione",sub:"dominus/bellum",anno:1,type:"declensione",
+      table:{title:"Seconda Declinazione — dominus, -i",rows:[["nom","Nominativo","dominus","domini"],["gen","Genitivo","domini","dominorum"],["dat","Dativo","domino","dominis"],["acc","Accusativo","dominum","dominos"],["voc","Vocativo","domine","domini"],["abl","Ablativo","domino","dominis"]],
+      note:"Voc. -e. Neutri in -um: nom/acc/voc uguali."},
+      regole:["Maschili -us/-er; neutri -um.","Gen. pl. -orum; dat./abl. pl. -is.","Voc. -e (domine); -ius → -i (fili).","Neutri pl. -a."]},
+    {id:"decl3",title:"III Declinazione — TUTTO",sub:"Imparisillabi, parisillabi, neutri",anno:1,type:"decl3_info",
+      regole:["Nom. vario; tema dal GENITIVO (rex, regis → reg-).","IMPARISILLABI: gen. pl. -um, acc. -em, abl. -e.","PARISILLABI: gen. pl. -ium, acc. -em, abl. -i.","NEUTRI -e/-al/-ar: gen. pl. -ium, abl. -i, pl. -ia.","Eccezioni: canis, iuvenis, panis → -ium."],
+      gruppi:[
+        {nome:"Imparisillabi",desc:"Nom. e gen. con n° sillabe diverso.",esempio:"rex, regis",tabella:[["nom","Nominativo","rex","reges"],["gen","Genitivo","regis","regum"],["dat","Dativo","regi","regibus"],["acc","Accusativo","regem","reges"],["voc","Vocativo","rex","reges"],["abl","Ablativo","rege","regibus"]],note:"Gen. pl. -um."},
+        {nome:"Parisillabi",desc:"Stesso n° di sillabe.",esempio:"civis, civis",tabella:[["nom","Nominativo","civis","cives"],["gen","Genitivo","civis","civium"],["dat","Dativo","civi","civibus"],["acc","Accusativo","civem","cives"],["voc","Vocativo","civis","cives"],["abl","Ablativo","cive","civibus"]],note:"Gen. pl. -ium."},
+        {nome:"Neutri -e/-al/-ar",desc:"Neutri con gen. pl. -ium.",esempio:"mare, maris",tabella:[["nom","Nominativo","mare","maria"],["gen","Genitivo","maris","marium"],["dat","Dativo","mari","maribus"],["acc","Accusativo","mare","maria"],["voc","Vocativo","mare","maria"],["abl","Ablativo","mari","maribus"]],note:"Pl. -ia."}]},
+    {id:"decl4",title:"IV Declinazione",sub:"manus, -us",anno:1,type:"declensione",
+      table:{title:"Quarta Declinazione — manus, -us",rows:[["nom","Nominativo","manus","manus"],["gen","Genitivo","manus","manuum"],["dat","Dativo","manui","manibus"],["acc","Accusativo","manum","manus"],["voc","Vocativo","manus","manus"],["abl","Ablativo","manu","manibus"]],
+      note:"Nom. e gen. -us; dat. -ui."},
+      regole:["M./f. in -us; n. in -u.","Nom.=gen. sing. -us.","Gen. pl. -uum; dat./abl. pl. -ibus."]},
+    {id:"decl5",title:"V Declinazione",sub:"res, rei",anno:1,type:"declensione",
+      table:{title:"Quinta Declinazione — res, rei",rows:[["nom","Nominativo","res","res"],["gen","Genitivo","rei","rerum"],["dat","Dativo","rei","rebus"],["acc","Accusativo","rem","res"],["voc","Vocativo","res","res"],["abl","Ablativo","re","rebus"]],
+      note:"Pochi sostantivi."},
+      regole:["res, dies, species, fides, spes.","Gen./dat. -ei; gen. pl. -erum."]}
+  ]},
+  {id:"agg",title:"Aggettivi",sub:"I e II classe",items:[
+    {id:"agg1",title:"Aggettivi I classe",sub:"bonus, -a, -um",anno:1,type:"text",content:"Si declinano come I decl. (f.) e II decl. (m./n.).\nMaschile: bonus, boni, bono, bonum, bone, bono...\nFemminile: bona, bonae, bonae, bonam, bona, bona...\nNeutro: bonum, boni, bono, bonum, bonum, bono..."},
+    {id:"agg2",title:"Aggettivi II classe",sub:"fortis, -e",anno:1,type:"text",content:"Come i parisillabi III decl.\nTre tipi: 2 uscite (fortis), 1 uscita (audax), 3 uscite (acer).\nGen. pl. -ium; abl. sing. -i; neutro pl. -ia."}
+  ]},
+  {id:"pron",title:"Pronomi",sub:"Personali, dimostrativi, relativi",items:[
+    {id:"pron-pers",title:"Pronomi personali",sub:"ego, tu, is",anno:1,type:"text",content:"EGO: ego, mei, mihi, me, me.\nTU: tu, tui, tibi, te, te.\nNOS: nos, nostrum, nobis, nos, nobis.\nVOS: vos, vestrum, vobis, vos, vobis.\nIS, EA, ID: is/ea/id, eius, ei, eum/eam/id, eo/ea/eo."},
+    {id:"pron-dim",title:"Dimostrativi",sub:"hic, ille, iste, ipse",anno:1,type:"text",content:"HIC: questo. Gen. huius; dat. huic.\nILLE: quello. Gen. illius; dat. illi.\nISTE: codesto. Gen. istius; dat. isti.\nIPSE: egli stesso. Gen. ipsius; dat. ipsi."},
+    {id:"pron-rel",title:"Relativi",sub:"qui, quae, quod",anno:1,type:"text",content:"Sing. qui/quae/quod, cuius, cui, quem/quam/quod, quo/qua/quo.\nPlur. qui/quae/quae, quorum/quarum/quorum, quibus, quos/quas/quae, quibus."}
+  ]},
+  {id:"coniug",title:"Coniugazioni",sub:"4 + irregolari",items:[
+    {id:"con1",title:"I Coniugazione",sub:"laudo, -as, -are",anno:1,type:"text",content:"Presente: laudo, laudas, laudat, laudamus, laudatis, laudant.\nImperfetto: laudabam...\nFuturo: laudabo...\nPerfetto: laudavi...\nPassivo: laudor, laudaris, laudatur, laudamur, laudamini, laudantur."},
+    {id:"con2",title:"II Coniugazione",sub:"moneo, -es, -ere",anno:1,type:"text",content:"Presente: moneo, mones, monet, monemus, monetis, monent.\nImperfetto: monebam...\nFuturo: monebo...\nPerfetto: monui..."},
+    {id:"con3",title:"III Coniugazione",sub:"rego, -is, -ere",anno:1,type:"text",content:"Presente: rego, regis, regit, regimus, regitis, regunt.\nFuturo: regam, reges, reget...\nPerfetto: rexi..."},
+    {id:"con4",title:"IV Coniugazione",sub:"audio, -is, -ire",anno:1,type:"text",content:"Presente: audio, audis, audit, audimus, auditis, audiunt.\nFuturo: audiam, audies, audiet..."},
+    {id:"irreg",title:"Verbi irregolari",sub:"sum, possum, volo, eo, fero",anno:1,type:"text",content:"SUM: sum, es, est, sumus, estis, sunt.\nPOSSUM: possum, potes, potest...\nVOLO: volo, vis, vult...\nEO: eo, is, it...\nFERO: fero, fers, fert..."}
+  ]},
+  {id:"sintassi",title:"Sintassi",sub:"Casi, subordinate, costrutti",items:[
+    {id:"casi",title:"I casi e le funzioni",sub:"Guida ai 6 casi",anno:1,type:"text",content:"NOMINATIVO → soggetto, predicato nominale.\nGENITIVO → specificazione, partitivo, possesso.\nDATIVO → termine, vantaggio/svantaggio, fine.\nACCUSATIVO → oggetto, moto a luogo, durata.\nVOCATIVO → invocazione.\nABLATIVO → mezzo, modo, tempo, compagnia, luogo, causa, agente."},
+    {id:"sub",title:"Le subordinate",sub:"Tipi e modi",anno:2,type:"text",content:"Relative → indicativo (di solito), congiuntivo (attrazione).\nCausali → quod/quia + indicativo; cum + congiuntivo.\nTemporali → cum + indicativo; cum + congiuntivo.\nFinali → ut + congiuntivo; ne + congiuntivo.\nConsecutive → ut + congiuntivo.\nInfinitiva → infinito (soggetto in accusativo)."},
+    {id:"ablativo-ass",title:"Ablativo assoluto",sub:"Costrutto notevole",anno:2,type:"text",content:"STRUTTURA: sostantivo + participio in ablativo.\nFUNZIONE: subordinata implicita.\nESEMPIO: Caesar, hostibus victis, in Galliam rediit → «Cesare, sconfitti i nemici, tornò in Gallia»."},
+    {id:"perifrastica",title:"Perifrastica passiva",sub:"Gerundivo + sum",anno:3,type:"text",content:"STRUTTURA: gerundivo (-ndus, -a, -um) + sum.\nSIGNIFICATO: «si deve / si può...».\nESEMPIO: Carthago delenda est → «Cartagine deve essere distrutta»."},
+    {id:"cum-narr",title:"Cum narrativo",sub:"Cum + congiuntivo",anno:3,type:"text",content:"STRUTTURA: cum + congiuntivo (imperfetto o piuccheperfetto).\nFUNZIONE: temporale, causale, concessiva."}
+  ]},
+  {id:"cultura",title:"Cultura e autori",sub:"Dalle origini all'età cristiana",items:[
+    {id:"origini",title:"Età arcaica",sub:"Livio Andronico, Nevio, Ennio, Plauto",anno:1,type:"text",content:"Epica: Livio Andronico (Odusia), Nevio (Bellum Poenicum), Ennio (Annales).\nTeatro: Plauto, Terenzio.\nCatone: De agri cultura."},
+    {id:"repubblica",title:"Età repubblicana",sub:"Cicerone, Cesare, Catullo, Lucrezio",anno:2,type:"text",content:"CICERONE: In Catilinam, De officiis.\nCESARE: De bello Gallico, De bello civili.\nSALLUSTIO: Bellum Catilinae.\nCATULLO: Liber.\nLUCREZIO: De rerum natura."},
+    {id:"augusto",title:"Età augustea",sub:"Virgilio, Orazio, Ovidio, Livio",anno:3,type:"text",content:"VIRGILIO: Bucoliche, Georgiche, Eneide.\nORAZIO: Odi, Satire, Epistole.\nOVIDIO: Metamorfosi, Ars amatoria.\nLIVIO: Ab urbe condita libri."},
+    {id:"impero",title:"Età imperiale",sub:"Seneca, Lucano, Tacito, Apuleio",anno:4,type:"text",content:"SENECA: Epistulae ad Lucilium, tragedie.\nLUCANO: Pharsalia.\nPETRONIO: Satyricon.\nTACITO: Annales, Historiae.\nAPULEIO: Metamorfosi."},
+    {id:"cristiana",title:"Età cristiana",sub:"Agostino, Boezio, Girolamo",anno:5,type:"text",content:"AGOSTINO: Confessiones, De civitate Dei.\nGEROLAMO: Vulgata.\nBOEZIO: De consolatione philosophiae."}
+  ]}
+]},
+matematica:{name:"Matematica",icon:"📐",desc:"Algebra, geometria, analisi, probabilità",sections:[
+  {id:"biennio",title:"Biennio — Algebra e Geometria",sub:"1° e 2° anno",items:[
+    {id:"numeri",title:"Insiemi numerici",sub:"N, Z, Q, R",anno:1,type:"text",content:"N: naturali. Z: interi. Q: razionali. R: reali.\nPotenze: aᵐ·aⁿ = aᵐ⁺ⁿ; aᵐ/aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ."},
+    {id:"percentuali",title:"Percentuali",sub:"Calcolo e problemi",anno:1,type:"formula",formulas:[
+      {f:"x% di N = (x/100)·N",desc:"Percentuale di un numero"},
+      {f:"x = (parte/totale)·100",desc:"Trova la percentuale"},
+      {f:"parte = (x/100)·totale",desc:"Trova la parte"},
+      {f:"totale = parte/(x/100)",desc:"Trova il totale"},
+      {f:"Aumento del x%: N·(1 + x/100)",desc:"Aumento percentuale"},
+      {f:"Sconto del x%: N·(1 - x/100)",desc:"Diminuzione percentuale"}]},
+    {id:"proporz",title:"Proporzionalità",sub:"Diretta e inversa",anno:1,type:"text",content:"Proporzionalità diretta: y = k·x (rapporto costante y/x = k).\nGrafico: retta passante per l'origine.\n\nProporzionalità inversa: y = k/x (prodotto costante x·y = k).\nGrafico: iperbole.\n\nProporzioni: a : b = c : d → a·d = b·c (proprietà fondamentale).\nTrovare l'incognita: x = (b·c)/a."},
+    {id:"monomi",title:"Monomi e polinomi",sub:"Operazioni",anno:1,type:"text",content:"Monomio: coefficiente + parte letterale (es. 3x²y).\nGrado: somma degli esponenti delle lettere.\n\nOperazioni:\n- Somma: solo monomi simili (stessa parte letterale).\n- Moltiplicazione: si moltiplicano coefficienti e si sommano esponenti.\n- Divisione: si dividono coefficienti e si sottraggono esponenti.\n- Potenza: (a·xⁿ)ᵐ = aᵐ·xⁿᵐ."},
+    {id:"eq2",title:"Equazioni 2° grado",sub:"Formula e discriminante",anno:2,type:"formula",formulas:[
+      {f:"ax² + bx + c = 0",desc:"Forma generale"},
+      {f:"x = (-b ± √(b² - 4ac))/2a",desc:"Formula risolutiva"},
+      {f:"Δ = b² - 4ac",desc:"Discriminante: Δ>0 due soluzioni; Δ=0 una; Δ<0 nessuna reale"}]},
+    {id:"prod",title:"Prodotti notevoli",sub:"Identità",anno:1,type:"formula",formulas:[
+      {f:"(a+b)² = a²+2ab+b²",desc:"Quadrato di binomio"},
+      {f:"(a-b)² = a²-2ab+b²",desc:"Quadrato con segno meno"},
+      {f:"(a+b)(a-b) = a²-b²",desc:"Differenza di quadrati"},
+      {f:"(a+b)³ = a³+3a²b+3ab²+b³",desc:"Cubo di binomio"},
+      {f:"a³-b³ = (a-b)(a²+ab+b²)",desc:"Differenza di cubi"}]},
+    {id:"pitagora",title:"Teorema di Pitagora",sub:"Triangolo rettangolo",anno:1,type:"formula",formulas:[
+      {f:"i² = c₁² + c₂²",desc:"Ipotenusa² = somma cateti²"},
+      {f:"i = √(c₁² + c₂²)",desc:"Ipotenusa"},
+      {f:"c₁ = √(i² - c₂²)",desc:"Cateto"}]},
+    {id:"aree",title:"Aree e perimetri",sub:"Figure piane",anno:1,type:"formula",formulas:[
+      {f:"A_triangolo = (b·h)/2",desc:"Area triangolo"},
+      {f:"A_rettangolo = b·h",desc:"Area rettangolo"},
+      {f:"A_cerchio = πr²",desc:"Area cerchio"},
+      {f:"C_cerchio = 2πr",desc:"Circonferenza"},
+      {f:"A_trapezio = (B+b)·h/2",desc:"Area trapezio"}]},
+    {id:"piano-cart",title:"Piano cartesiano",sub:"Retta e parabola",anno:2,type:"formula",formulas:[
+      {f:"d = √((x₂-x₁)² + (y₂-y₁)²)",desc:"Distanza tra due punti"},
+      {f:"m = (y₂-y₁)/(x₂-x₁)",desc:"Coefficiente angolare"},
+      {f:"y = mx + q",desc:"Equazione della retta"},
+      {f:"y = ax² + bx + c",desc:"Equazione della parabola"}]},
+    {id:"diseq",title:"Disequazioni",sub:"1° e 2° grado",anno:2,type:"text",content:"1° grado: ax+b > 0 (se a>0: x > -b/a; se a<0: x < -b/a).\n2° grado: studio del segno del trinomio.\nΔ>0: positivo fuori dalle radici, negativo tra le radici (se a>0).\nFratte: studio del segno di numeratore e denominatore."}
+  ]},
+  {id:"triennio",title:"Triennio — Analisi",sub:"3°–5° anno",items:[
+    {id:"funzioni",title:"Funzioni",sub:"Dominio, proprietà",anno:3,type:"text",content:"Dominio: denominatori ≠ 0, radici pari di argomenti ≥ 0, logaritmi di argomenti > 0.\nFunzioni pari: f(-x)=f(x). Dispari: f(-x)=-f(x).\nFunzione inversa."},
+    {id:"limiti",title:"Limiti",sub:"Definizione e operazioni",anno:3,type:"text",content:"Limite finito: lim(x→x₀) f(x) = L.\nForme indeterminate: 0/0, ∞/∞, 0·∞, ∞-∞, 1^∞, 0^0, ∞^0.\nTecniche: fattorizzazione, razionalizzazione, limiti notevoli.\nContinuità: lim(x→x₀) f(x) = f(x₀)."},
+    {id:"limiti-notevoli",title:"Limiti notevoli",sub:"Forme fondamentali",anno:4,type:"formula",formulas:[
+      {f:"lim(x→0) sin x / x = 1",desc:"Limite fondamentale"},
+      {f:"lim(x→∞) (1 + 1/x)ˣ = e",desc:"Definizione di e"},
+      {f:"lim(x→0) (1-cos x)/x² = 1/2",desc:"Limite notevole"},
+      {f:"lim(x→0) (eˣ-1)/x = 1",desc:"Limite notevole"}]},
+    {id:"der",title:"Derivate",sub:"Regole",anno:4,type:"formula",formulas:[
+      {f:"d/dx[xⁿ] = n·xⁿ⁻¹",desc:"Potenza"},
+      {f:"d/dx[sin x] = cos x",desc:"Seno"},
+      {f:"d/dx[cos x] = -sin x",desc:"Coseno"},
+      {f:"d/dx[eˣ] = eˣ",desc:"Esponenziale"},
+      {f:"d/dx[ln x] = 1/x",desc:"Logaritmo"},
+      {f:"d/dx[f·g] = f'g+fg'",desc:"Prodotto"},
+      {f:"d/dx[f/g] = (f'g-fg')/g²",desc:"Quoziente"},
+      {f:"d/dx[f(g(x))] = f'(g(x))·g'(x)",desc:"Catena"}]},
+    {id:"integrali",title:"Integrali",sub:"Indefiniti e definiti",anno:5,type:"formula",formulas:[
+      {f:"∫ xⁿ dx = xⁿ⁺¹/(n+1) + C",desc:"Potenza (n ≠ -1)"},
+      {f:"∫ 1/x dx = ln|x| + C",desc:"1/x"},
+      {f:"∫ eˣ dx = eˣ + C",desc:"Esponenziale"},
+      {f:"∫ₐᵇ f(x)dx = F(b)-F(a)",desc:"Teorema fondamentale"}]},
+    {id:"trig",title:"Trigonometria",sub:"Formule",anno:4,type:"formula",formulas:[
+      {f:"sin²x + cos²x = 1",desc:"Identità fondamentale"},
+      {f:"tan x = sin x / cos x",desc:"Tangente"},
+      {f:"sin(α+β) = sinαcosβ + cosαsinβ",desc:"Addizione seno"},
+      {f:"cos(2x) = cos²x - sin²x",desc:"Duplicazione coseno"}]},
+    {id:"prob",title:"Probabilità",sub:"Classica e Bayes",anno:4,type:"text",content:"P(A) = casi favorevoli / casi possibili.\nP(A|B) = P(A∩B)/P(B).\nBayes: P(A|B) = P(B|A)·P(A)/P(B).\nEventi indipendenti: P(A∩B) = P(A)·P(B)."},
+    {id:"stat",title:"Statistica",sub:"Media, mediana, deviazione",anno:4,type:"text",content:"Media: somma/n. Mediana: valore centrale. Moda: più frequente.\nVarianza: media degli scarti². Deviazione standard: √varianza."}
+  ]}
+]},
+fisica:{name:"Fisica",icon:"⚛️",desc:"Meccanica, termodinamica, elettromagnetismo, onde",sections:[
+  {id:"biennio",title:"Biennio — Meccanica",sub:"1° e 2° anno",items:[
+    {id:"misure",title:"Grandezze e misure",sub:"SI, errori",anno:1,type:"text",content:"Grandezze SI: lunghezza (m), massa (kg), tempo (s), corrente (A), temperatura (K), sostanza (mol), luce (cd).\nDerivate: velocità (m/s), accelerazione (m/s²), forza (N), energia (J), potenza (W).\nPrefissi: kilo (10³), milli (10⁻³), micro (10⁻⁶), nano (10⁻⁹)."},
+    {id:"errori",title:"Errori di misura",sub:"Assoluto, relativo, percentuale",anno:1,type:"formula",formulas:[
+      {f:"Errore assoluto = |valore misurato - valore vero|",desc:"Differenza tra misura e valore vero"},
+      {f:"Errore relativo = errore assoluto / valore vero",desc:"Rapporto tra errore e valore"},
+      {f:"Errore percentuale = errore relativo · 100",desc:"Errore in percentuale"},
+      {f:"Media = (x₁ + x₂ + ... + xₙ) / n",desc:"Media di più misure"},
+      {f:"Errore assoluto (più misure) = (valore max - valore min) / 2",desc:"Semi-dispersione"}]},
+    {id:"scalari-vettori",title:"Scalari e vettoriali",sub:"Differenza",anno:1,type:"text",content:"GRANDEZZE SCALARI: solo un numero + unità di misura. Es. massa, tempo, temperatura, energia.\n\nGRANDEZZE VETTORIALI: numero + unità + direzione + verso. Es. spostamento, velocità, accelerazione, forza.\n\nUn vettore si rappresenta con una freccia: la lunghezza è il modulo, la punta indica il verso."},
+    {id:"vettori",title:"Vettori",sub:"Operazioni e componenti",anno:1,type:"formula",formulas:[
+      {f:"|v| = √(vₓ² + v_y²)",desc:"Modulo del vettore dalle componenti"},
+      {f:"vₓ = |v|·cos(θ)",desc:"Componente x"},
+      {f:"v_y = |v|·sin(θ)",desc:"Componente y"},
+      {f:"tan(θ) = v_y/vₓ",desc:"Angolo del vettore"},
+      {f:"R = √(A² + B² + 2AB·cosθ)",desc:"Somma di due vettori (regola del parallelogramma)"},
+      {f:"v·w = |v||w|cosθ",desc:"Prodotto scalare"},
+      {f:"|v × w| = |v||w|sinθ",desc:"Modulo del prodotto vettoriale"}]},
+    {id:"notazione",title:"Notazione scientifica",sub:"Cifre significative",anno:1,type:"text",content:"Notazione scientifica: a · 10ⁿ con 1 ≤ a < 10.\nEsempio: 0,00045 = 4,5 · 10⁻⁴; 2500000 = 2,5 · 10⁶.\n\nCifre significative: tutte le cifre certe più la prima incerta.\nRegole: nelle moltiplicazioni/divisioni il risultato ha lo stesso numero di cifre significative del fattore con meno cifre; nelle somme/sottrazioni si guardano i decimali."},
+    {id:"moto",title:"Moto uniforme",sub:"v = s/t",anno:1,type:"formula",formulas:[
+      {f:"v = s/t",desc:"Velocità media"},
+      {f:"s = v·t",desc:"Spazio"},
+      {f:"t = s/v",desc:"Tempo"}]},
+    {id:"acc",title:"Moto accelerato",sub:"a costante",anno:1,type:"formula",formulas:[
+      {f:"v = v₀ + a·t",desc:"Velocità"},
+      {f:"s = v₀·t + ½·a·t²",desc:"Spazio"},
+      {f:"v² = v₀² + 2a·s",desc:"Senza tempo"}]},
+    {id:"caduta",title:"Caduta libera",sub:"g = 9,81 m/s²",anno:1,type:"formula",formulas:[
+      {f:"v = g·t",desc:"Velocità"},
+      {f:"h = ½·g·t²",desc:"Altezza"},
+      {f:"v = √(2gh)",desc:"Velocità finale"}]},
+    {id:"newton",title:"Leggi di Newton",sub:"I 3 principi",anno:2,type:"text",content:"1ª Legge (inerzia): un corpo mantiene il suo stato di quiete o moto rettilineo uniforme se la risultante delle forze è nulla.\n2ª Legge: F = m·a.\n3ª Legge: a ogni azione corrisponde una reazione uguale e contraria."},
+    {id:"forze",title:"Forze",sub:"Formule",anno:2,type:"formula",formulas:[
+      {f:"F = m·a",desc:"Seconda legge di Newton"},
+      {f:"P = m·g",desc:"Forza peso (g ≈ 9,81 m/s²)"},
+      {f:"F_attrito = μ·N",desc:"Forza di attrito"},
+      {f:"F_elastica = -k·x",desc:"Legge di Hooke"}]},
+    {id:"energia",title:"Energia e lavoro",sub:"Cinetica, potenziale",anno:2,type:"formula",formulas:[
+      {f:"L = F·s·cos(θ)",desc:"Lavoro"},
+      {f:"E_c = ½·m·v²",desc:"Energia cinetica"},
+      {f:"E_p = m·g·h",desc:"Energia potenziale"},
+      {f:"E_tot = E_c + E_p",desc:"Conservazione energia"},
+      {f:"P = L/t",desc:"Potenza"}]},
+    {id:"quantita",title:"Quantità di moto",sub:"Impulso, urti",anno:2,type:"formula",formulas:[
+      {f:"p = m·v",desc:"Quantità di moto"},
+      {f:"I = F·Δt = Δp",desc:"Teorema dell'impulso"},
+      {f:"m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'",desc:"Conservazione (urti)"}]},
+    {id:"grav",title:"Gravitazione",sub:"Legge di Newton",anno:2,type:"formula",formulas:[
+      {f:"F = G·m₁·m₂/r²",desc:"Gravitazione universale (G = 6,67·10⁻¹¹ N·m²/kg²)"},
+      {f:"g = G·M/R²",desc:"Accelerazione di gravità"}]}
+  ]},
+  {id:"triennio",title:"Triennio — Termo, Elettro, Onde",sub:"3°–5° anno",items:[
+    {id:"termo",title:"Termodinamica",sub:"Calore, gas, leggi",anno:3,type:"formula",formulas:[
+      {f:"Q = m·c·ΔT",desc:"Calore specifico"},
+      {f:"pV = nRT",desc:"Gas perfetti (R = 8,314 J/(mol·K))"},
+      {f:"ΔU = Q - L",desc:"Primo principio"},
+      {f:"η = 1 - T_fredda/T_calda",desc:"Rendimento di Carnot"}]},
+    {id:"elettro",title:"Elettrostatica",sub:"Cariche, campo",anno:3,type:"formula",formulas:[
+      {f:"F = k·q₁·q₂/r²",desc:"Legge di Coulomb (k = 8,99·10⁹)"},
+      {f:"E = F/q",desc:"Campo elettrico"},
+      {f:"V = k·q/r",desc:"Potenziale"},
+      {f:"C = Q/V",desc:"Capacità"}]},
+    {id:"circuiti",title:"Circuiti",sub:"Ohm, Kirchhoff",anno:4,type:"formula",formulas:[
+      {f:"I = Q/t",desc:"Intensità di corrente"},
+      {f:"V = R·I",desc:"Legge di Ohm"},
+      {f:"P = V·I = R·I²",desc:"Potenza elettrica"},
+      {f:"R_eq = R₁ + R₂ (serie)",desc:"Resistenze in serie"},
+      {f:"1/R_eq = 1/R₁ + 1/R₂ (parallelo)",desc:"Resistenze in parallelo"}]},
+    {id:"magnet",title:"Magnetismo",sub:"Campi, induzione",anno:4,type:"formula",formulas:[
+      {f:"F = q·v·B·sinθ",desc:"Forza di Lorentz"},
+      {f:"F = B·I·L·sinθ",desc:"Forza su conduttore"},
+      {f:"B = μ₀·I/(2πr)",desc:"Campo magnetico filo (μ₀ = 4π·10⁻⁷)"},
+      {f:"Φ_B = B·A·cosθ",desc:"Flusso magnetico"},
+      {f:"f.e.m. = -ΔΦ/Δt",desc:"Faraday-Neumann"}]},
+    {id:"onde",title:"Onde",sub:"Meccaniche ed elettromagnetiche",anno:5,type:"formula",formulas:[
+      {f:"v = λ·f",desc:"Velocità dell'onda"},
+      {f:"T = 1/f",desc:"Periodo"},
+      {f:"c = 3·10⁸ m/s",desc:"Velocità della luce"},
+      {f:"n = c/v",desc:"Indice di rifrazione"},
+      {f:"n₁sinθ₁ = n₂sinθ₂",desc:"Legge di Snell"}]},
+    {id:"ottica",title:"Ottica",sub:"Lenti, specchi",anno:5,type:"text",content:"Specchi piani: immagine virtuale, stessa dimensione.\nSpecchi sferici: concavi (convergenti) e convessi (divergenti).\nLenti sottili: convergenti (convesse) e divergenti (concave).\nEquazione punti coniugati: 1/f = 1/p + 1/q.\nIngrandimento: G = -q/p."},
+    {id:"relativita",title:"Relatività",sub:"Cenni (5° anno)",anno:5,type:"formula",formulas:[
+      {f:"t' = t/√(1-v²/c²)",desc:"Dilatazione dei tempi"},
+      {f:"L' = L·√(1-v²/c²)",desc:"Contrazione lunghezze"},
+      {f:"E = m·c²",desc:"Equivalenza massa-energia"}]},
+    {id:"quantistica",title:"Fisica quantistica",sub:"Cenni (5° anno)",anno:5,type:"formula",formulas:[
+      {f:"E = h·f",desc:"Energia del fotone (h = 6,63·10⁻³⁴ J·s)"},
+      {f:"λ = h/p",desc:"Lunghezza d'onda di de Broglie"},
+      {f:"Δx·Δp ≥ ℏ/2",desc:"Indeterminazione di Heisenberg"}]}
+  ]}
+]}
+};
+
+// ==================== STATO ====================
+let state = { view:'home', subject:null, section:null, item:null, search:'', history:[], helpMode:null };
+let chatHistory = [];
+
+// ==================== PREFERITI ====================
+function getFavs(){try{return JSON.parse(localStorage.getItem('sf_favs')||'[]')}catch{return[]}}
+function toggleFav(id,subject,title){let f=getFavs();const i=f.findIndex(x=>x.id===id);
+  if(i>=0)f.splice(i,1);else f.push({id,subject,title});
+  localStorage.setItem('sf_favs',JSON.stringify(f));render()}
+function isFav(id){return getFavs().some(f=>f.id===id)}
+
+// ==================== NAV ====================
+function nav(v){state.view=v;state.subject=null;state.section=null;state.item=null;state.helpMode=null;render()}
+function updateNav(){document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));
+  document.getElementById('backBtn').classList.toggle('show',state.history.length>0)}
+function goBack(){if(state.history.length>0){const p=state.history.pop();Object.assign(state,p);render()}}
+function pushHistory(){state.history.push({view:state.view,subject:state.subject,section:state.section,item:state.item,helpMode:state.helpMode})}
+
+// ==================== RENDER ====================
+function render(){
+  const app=document.getElementById('app');let html='';
+  if(state.view==='home')html=renderHome();
+  else if(state.view==='chat')html=renderChat();
+  else if(state.view==='studio')html=renderStudio();
+  else if(state.view==='subject')html=renderSubject();
+  else if(state.view==='section')html=renderSection();
+  else if(state.view==='item')html=renderItem();
+  else if(state.view==='search')html=renderSearch();
+  else if(state.view==='help')html=renderHelp();
+  else if(state.view==='settings')html=renderSettings();
+  app.innerHTML=html;updateNav();
+  if(state.view==='chat'){const el=document.getElementById('chatEnd');if(el)el.scrollIntoView();}
+}
+
+// ==================== HOME ====================
+function renderHome(){
+  const keyBanner = !hasKey() ? `<div class="key-banner">🔑 Per usare l'AI serve la <strong>chiave Gemini gratuita</strong>. <a onclick="nav('settings')">Configurala →</a></div>` : '';
+  return `${keyBanner}
+    <div class="home-grid">
+      <div class="subject-card" onclick="nav('help')"><div class="icon">🤖</div><h2>Aiuto Compiti</h2><p>AI per frasi, problemi ed esercizi</p></div>
+      ${['latino','matematica','fisica'].map(k=>{
+        let cnt=0;DATA[k].sections.forEach(s=>cnt+=s.items.length);
+        return `<div class="subject-card ${k}" onclick="openSubject('${k}')">
+          <span class="count">${cnt} argomenti</span>
+          <div class="icon">${DATA[k].icon}</div><h2>${DATA[k].name}</h2><p>${DATA[k].desc}</p></div>`;
+      }).join('')}
+    </div>`;
+}
+
+// ==================== CHAT ====================
+function renderChat(){
+  if(!hasKey()) return `<div class="page-title"><span class="emoji">💬</span>Chat AI</div>
+    <div class="key-banner">🔑 Per usare la Chat AI serve la chiave Gemini. <a onclick="nav('settings')">Configurala →</a></div>`;
+  const msgs = chatHistory.length===0 ? `<div class="empty">💬 Chiedimi qualsiasi cosa!<br><br>Latino, matematica, fisica, metodo di studio...</div>` :
+    chatHistory.map(m=>`<div class="chat-msg ${m.role==='user'?'user':'ai'}">${escapeHtml(m.text)}</div>`).join('');
+  return `<div class="page-title"><span class="emoji">💬</span>Chat AI <span class="tag-ai">AI</span></div>
+    <div class="chat-wrap">${msgs}<div id="chatEnd"></div></div>
+    <div class="chat-input-row">
+      <input class="help-input" id="chatInput" placeholder="Scrivi la tua domanda..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" id="chatBtn" onclick="sendChat()">Invia</button>
+    </div>`;
+}
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const btn=document.getElementById('chatBtn');
+  const txt=inp.value.trim();
+  if(!txt) return;
+  chatHistory.push({role:'user',text:txt});
+  inp.value='';
+  render();
+  btn.disabled=true;
+  try{
+    const sys=`Sei un tutor personale per uno studente di liceo scientifico italiano. Rispondi in modo chiaro, conciso, amichevole. Se la domanda riguarda latino, matematica o fisica, dai risposte precise. Se non sai qualcosa, dillo onestamente.`;
+    const reply=await callGemini(txt,sys,chatHistory.slice(0,-1));
+    chatHistory.push({role:'model',text:reply});
+  }catch(e){
+    chatHistory.push({role:'model',text:'⚠️ Errore: '+e.message});
+  }
+  render();
+}
+
+// ==================== STUDIO ====================
+function renderStudio(){
+  return `<div class="page-title"><span class="emoji">📚</span>Studio</div>
+    <input class="search-box" placeholder="🔍 Cerca nella teoria..." oninput="handleSearch(this.value)" value="${state.search}">
+    <div class="topic-list">${['latino','matematica','fisica'].map(k=>`<div class="topic-item" onclick="openSubject('${k}')">
+      <div><div class="title">${DATA[k].icon} ${DATA[k].name}</div>
+      <div class="sub">${DATA[k].sections.length} sezioni</div></div>
+      <span class="arrow">→</span></div>`).join('')}</div>`;
+}
+function openSubject(k){pushHistory();state.subject=k;state.view='subject';render()}
+function renderSubject(){const s=DATA[state.subject];
+  return `<div class="page-title"><span class="emoji">${s.icon}</span>${s.name}</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">${s.desc}</p>
+    <div class="topic-list">${s.sections.map(sec=>`<div class="topic-item" onclick="openSection('${sec.id}')">
+      <div><div class="title">${sec.title}</div><div class="sub">${sec.sub}</div></div>
+      <span class="arrow">→</span></div>`).join('')}</div>`}
+function openSection(id){pushHistory();state.section=id;state.view='section';render()}
+function renderSection(){const s=DATA[state.subject];const sec=s.sections.find(x=>x.id===state.section);
+  return `<div class="page-title"><span class="emoji">📖</span>${sec.title}</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">${sec.sub}</p>
+    <div class="topic-list">${sec.items.map(it=>`<div class="topic-item" onclick="openItem('${it.id}')">
+      <div><div class="title">${it.title}${it.anno?`<span class="year-tag">${it.anno}°</span>`:''}</div>
+      <div class="sub">${it.sub}</div></div>
+      <span class="arrow">→</span></div>`).join('')}</div>`}
+function openItem(id){pushHistory();state.item=id;state.view='item';render()}
+function renderItem(){
+  const s=DATA[state.subject];const sec=s.sections.find(x=>x.id===state.section);
+  const it=sec.items.find(x=>x.id===state.item);const fav=isFav(it.id);let body='';
+  if(it.type==='declensione'){
+    body=`<div class="content-card"><h3>📋 Tabella</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:8px;">${it.table.title}</p>
+      <table class="decl"><thead><tr><th>Caso</th><th>Singolare</th><th>Plurale</th></tr></thead>
+      <tbody>${it.table.rows.map(r=>`<tr><td><strong>${r[1]}</strong></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
+      <p class="note">💡 ${it.table.note}</p></div>
+      ${it.regole?`<div class="content-card"><h3>📏 Regole</h3>${it.regole.map(r=>`<p style="margin-bottom:8px;">• ${r}</p>`).join('')}</div>`:''}`;
+  } else if(it.type==='decl3_info'){
+    body=`<div class="content-card"><h3>📏 Regole</h3>${it.regole.map(r=>`<p style="margin-bottom:8px;">• ${r}</p>`).join('')}</div>
+      ${it.gruppi.map(g=>`<div class="content-card"><h3>${g.nome}</h3>
+        <p style="margin-bottom:10px;">${g.desc} — es. <em>${g.esempio}</em></p>
+        <table class="decl"><thead><tr><th>Caso</th><th>Sing.</th><th>Plur.</th></tr></thead>
+        <tbody>${g.tabella.map(r=>`<tr><td><strong>${r[1]}</strong></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
+        <p class="note">💡 ${g.note}</p></div>`).join('')}`;
+  } else if(it.type==='formula'){
+    body=`<div class="content-card"><h3>📐 Formule</h3>${it.formulas.map(f=>`<div class="formula">${f.f}</div><p class="formula-desc">${f.desc}</p>`).join('')}</div>`;
+  } else if(it.type==='text'){
+    body=`<div class="content-card"><h3>📖 Spiegazione</h3><p style="white-space:pre-line;">${it.content}</p></div>`;
+  }
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+    <div class="page-title" style="margin:0;"><span class="emoji">📝</span>${it.title}${it.anno?`<span class="year-tag">${it.anno}°</span>`:''}</div>
+    <button class="fav-btn ${fav?'on':''}" onclick="toggleFav('${it.id}','${state.subject}','${it.title.replace(/'/g,"\\'")}')">${fav?'⭐':'☆'}</button>
+    </div><p style="color:var(--muted);font-size:14px;margin-bottom:20px;">${it.sub}</p>${body}`;
+}
+
+// ==================== SEARCH ====================
+function handleSearch(q){state.search=q;if(q.trim().length>0){state.view='search';render()}}
+function renderSearch(){
+  const q=state.search.toLowerCase().trim();const res=[];
+  ['latino','matematica','fisica'].forEach(k=>{DATA[k].sections.forEach(sec=>{sec.items.forEach(it=>{
+    const hay=(it.title+' '+it.sub+' '+(it.content||'')+' '+
+      (it.formulas?it.formulas.map(f=>f.f+' '+f.desc).join(' '):'')+' '+
+      (it.table?it.table.title+' '+it.table.note:'')+' '+
+      (it.regole?it.regole.join(' '):'')).toLowerCase();
+    if(hay.includes(q))res.push({subject:k,section:sec.id,item:it});
+  })})});
+  if(res.length===0)return `<input class="search-box" placeholder="🔍 Cerca..." oninput="handleSearch(this.value)" value="${state.search}"><div class="empty">😕 Nessun risultato</div>`;
+  return `<input class="search-box" placeholder="🔍 Cerca..." oninput="handleSearch(this.value)" value="${state.search}">
+    <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">✨ ${res.length} risultati</p>
+    ${res.map(r=>`<div class="topic-item" onclick="openResult('${r.subject}','${r.section}','${r.item.id}')">
+      <div><div class="title">${r.item.title}</div><div class="sub">${DATA[r.subject].name}</div></div>
+      <span class="arrow">→</span></div>`).join('')}`;
+}
+function openResult(subject,section,item){pushHistory();state.subject=subject;state.section=section;state.item=item;state.view='item';state.search='';render()}
+
+// ==================== SETUP ====================
+function renderSettings(){
+  const k=getKey();const m=getModel();const t=getTheme();
+  const themes=[{id:'pastello',name:'Pastello',dots:['#8b5cf6','#ec4899','#06b6d4']},{id:'notte',name:'Notte',dots:['#38bdf8','#a78bfa','#f472b6']},{id:'oceano',name:'Oceano',dots:['#0ea5e9','#06b6d4','#14b8a6']},{id:'foresta',name:'Foresta',dots:['#10b981','#84cc16','#f59e0b']},{id:'tramonto',name:'Tramonto',dots:['#f97316','#ef4444','#ec4899']}];
+  return `<div class="page-title"><span class="emoji">⚙️</span>Setup</div>
+    <div class="key-banner">🔑 <strong>Come ottenere la chiave Gemini gratuita:</strong><br>
+      1. Vai su <strong>aistudio.google.com</strong><br>
+      2. Login Google → "Get API key" → "Create API key"<br>
+      3. Copia la chiave (AIzaSy...) e incollala qui sotto.<br>
+      <strong>Gratis (~1500 richieste/giorno)</strong></div>
+    <div class="help-card"><h3>🎨 Tema dell'app</h3>
+      <p style="margin-bottom:12px;">Scegli lo stile che ti piace</p>
+      <div class="theme-grid">${themes.map(th=>`<div class="theme-card ${t===th.id?'active':''}" data-t="${th.id}" onclick="changeTheme('${th.id}')">
+        ${t===th.id?'<span class="check">✅</span>':''}
+        <div class="theme-name">${th.name}</div>
+        <div class="theme-preview">${th.dots.map(d=>`<div class="dot" style="background:${d}"></div>`).join('')}</div>
+      </div>`).join('')}</div></div>
+    <div class="help-card"><h3>🔑 Chiave API Gemini</h3>
+      <input class="help-input" id="apiKeyInput" type="password" placeholder="AIzaSy..." value="${k}">
+      <button class="btn" onclick="saveKey()">💾 Salva chiave</button>
+      <div id="keyStatus" style="margin-top:10px;font-size:13px;color:var(--muted);">${k?'✅ Chiave salvata':'⚠️ Nessuna chiave salvata'}</div></div>
+    <div class="help-card"><h3>🎯 Modello</h3>
+      <p style="margin-bottom:10px;">Flash-Lite ha il limite giornaliero più alto.</p>
+      <select class="help-input" id="modelSelect" onchange="saveModel()">
+        <option value="gemini-2.0-flash-lite" ${m==='gemini-2.0-flash-lite'?'selected':''}>Gemini 2.0 Flash-Lite (~1500/giorno)</option>
+        <option value="gemini-2.0-flash" ${m==='gemini-2.0-flash'?'selected':''}>Gemini 2.0 Flash (~1500/giorno)</option>
+        <option value="gemini-2.5-flash" ${m==='gemini-2.5-flash'?'selected':''}>Gemini 2.5 Flash (~500/giorno)</option>
+        <option value="gemini-1.5-flash" ${m==='gemini-1.5-flash'?'selected':''}>Gemini 1.5 Flash (~1500/giorno)</option>
+      </select></div>
+    <div class="help-card"><h3>🔒 Privacy</h3>
+      <p>La chiave e i tuoi dati restano <strong>solo sul tuo dispositivo</strong>.</p></div>`;
+}
+function changeTheme(t){setTheme(t);render()}
+function saveKey(){const k=document.getElementById('apiKeyInput').value.trim();setKey(k);document.getElementById('keyStatus').textContent=k?'✅ Chiave salvata':'⚠️ Chiave vuota'}
+function saveModel(){setModel(document.getElementById('modelSelect').value)}
+
+// ==================== AIUTO COMPITI ====================
+function renderHelp(){
+  if(state.helpMode==='latino-frase')return renderHelpLatinFrase();
+  if(state.helpMode==='latino-parola')return renderHelpLatinParola();
+  if(state.helpMode==='matematica')return renderHelpMath();
+  if(state.helpMode==='fisica')return renderHelpPhysics();
+  if(state.helpMode==='esercizi')return renderHelpEsercizi();
+  return `<div class="page-title"><span class="emoji">🤖</span>Aiuto Compiti</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Scegli cosa ti serve ✨</p>
+    <div class="help-card" onclick="state.helpMode='latino-frase';render()" style="cursor:pointer">
+      <h3>📜 Latino — Traduzione frase <span class="tag-ai">AI</span></h3><p>Scrivi una frase → analisi + traduzione</p></div>
+    <div class="help-card" onclick="state.helpMode='latino-parola';render()" style="cursor:pointer">
+      <h3>📜 Latino — Analisi parola</h3><p>Scrivi una parola → declinazione, caso, funzione (offline)</p></div>
+    <div class="help-card" onclick="state.helpMode='matematica';render()" style="cursor:pointer">
+      <h3>📐 Matematica — Problema <span class="tag-ai">AI</span></h3><p>Scrivi un esercizio → risoluzione passo-passo</p></div>
+    <div class="help-card" onclick="state.helpMode='fisica';render()" style="cursor:pointer">
+      <h3>⚛️ Fisica — Problema <span class="tag-ai">AI</span></h3><p>Scrivi un problema → dati, formule, svolgimento</p></div>
+    <div class="help-card" onclick="state.helpMode='esercizi';render()" style="cursor:pointer">
+      <h3>🎯 Esercizi mirati <span class="tag-ai">AI</span></h3><p>Dici cosa ti serve → l'AI li genera</p></div>`;
+}
+function renderHelpLatinFrase(){
+  return `<button class="btn secondary" onclick="state.helpMode=null;render()" style="margin-bottom:16px;">← Indietro</button>
+    <div class="page-title"><span class="emoji">📜</span>Traduzione frase <span class="tag-ai">AI</span></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Scrivi una frase latina. L'AI la analizza e la traduce.</p>
+    <div class="help-card"><textarea class="help-input" id="latFrase" placeholder="Es. Caesar, hostibus victis, in Galliam rediit"></textarea>
+      <button class="btn" id="latFraseBtn" onclick="analyzeLatinFrase()">✨ Analizza e traduci</button>
+      <div id="latFraseResult"></div></div>`;
+}
+async function analyzeLatinFrase(){
+  const frase=document.getElementById('latFrase').value.trim();
+  const out=document.getElementById('latFraseResult');const btn=document.getElementById('latFraseBtn');
+  if(!frase){out.innerHTML=`<div class="result-box error">Scrivi una frase.</div>`;return}
+  if(!hasKey()){out.innerHTML=`<div class="result-box error">Manca la chiave API. Vai su Setup.</div>`;return}
+  btn.disabled=true;out.innerHTML=`<div class="loading">L'AI sta analizzando</div>`;
+  try{
+    const prompt=`Analizza e traduci questa frase latina:\n\n"${frase}"\n\nStruttura:\n1. ANALISI PAROLA PER PAROLA: lemma, caso, declinazione, funzione logica\n2. ANALISI DEL PERIODO: principale, subordinate, verbi\n3. TRADUZIONE: traduzione in italiano con note\n\nSii preciso e conciso.`;
+    const sys=`Sei un professore di latino del liceo scientifico. Analizzi frasi latine con precisione e traduci in italiano. Sii chiaro e utile per uno studente.`;
+    const text=await callGemini(prompt,sys);
+    out.innerHTML=`<div class="ai-output">${escapeHtml(text)}</div>`;
+  }catch(e){out.innerHTML=`<div class="result-box error">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderHelpLatinParola(){
+  return `<button class="btn secondary" onclick="state.helpMode=null;render()" style="margin-bottom:16px;">← Indietro</button>
+    <div class="page-title"><span class="emoji">📜</span>Analisi parola</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Scrivi una parola. Funziona offline.</p>
+    <div class="help-card"><input class="help-input" id="latWord" type="text" placeholder="Es. rosarum, dominis, regibus..." style="text-transform:lowercase">
+      <button class="btn" onclick="analyzeLatinWord()">✨ Analizza</button>
+      <div id="latWordResult"></div></div>
+    <div class="help-card"><h3>💡 Esempi</h3><p style="font-size:14px;color:var(--muted);line-height:1.8;">rosarum, dominis, regibus, manuum, rerum, puellae</p></div>`;
+}
+function analyzeLatinWord(){
+  const word=document.getElementById('latWord').value.trim().toLowerCase();
+  const out=document.getElementById('latWordResult');
+  if(!word){out.innerHTML=`<div class="result-box error">Scrivi una parola.</div>`;return}
+  const endings=[
+    {end:'arum',decl:'I',caso:'Genitivo plurale',funz:['specificazione','partitivo']},
+    {end:'ae',decl:'I',caso:'Genitivo sing., Dativo sing., Nom./Voc. pl.',funz:['specificazione','termine','soggetto']},
+    {end:'am',decl:'I',caso:'Accusativo singolare',funz:['oggetto','moto a luogo']},
+    {end:'a',decl:'I',caso:'Nom./Voc./Abl. singolare',funz:['soggetto','mezzo','modo']},
+    {end:'as',decl:'I',caso:'Accusativo plurale',funz:['oggetto']},
+    {end:'is',decl:'I/II/III',caso:'Dat./Abl. pl. I-II; Gen. sing. III',funz:['termine','mezzo','specificazione']},
+    {end:'os',decl:'I/II',caso:'Acc. plurale I-II (m.)',funz:['oggetto']},
+    {end:'orum',decl:'II',caso:'Genitivo plurale',funz:['specificazione','partitivo']},
+    {end:'o',decl:'II',caso:'Dat./Abl. singolare; Nom. sing. (III in -o)',funz:['termine','mezzo','soggetto']},
+    {end:'um',decl:'II/III',caso:'Acc. sing. II/III; Nom./Acc. sing. neutro',funz:['oggetto','soggetto']},
+    {end:'us',decl:'II/IV',caso:'Nom. sing. II/IV',funz:['soggetto']},
+    {end:'i',decl:'II',caso:'Gen. sing., Nom. pl., Voc. sing. in -ius',funz:['specificazione','soggetto','appello']},
+    {end:'ibus',decl:'III/IV',caso:'Dat./Abl. plurale',funz:['termine','mezzo']},
+    {end:'es',decl:'III/V',caso:'Nom./Acc. pl. III; Nom. sing. V',funz:['soggetto','oggetto']},
+    {end:'em',decl:'III/V',caso:'Accusativo singolare',funz:['oggetto']},
+    {end:'e',decl:'III/V',caso:'Abl. sing. III; Nom./Acc. sing. neutro III; Abl. sing. V',funz:['mezzo','modo','soggetto']},
+    {end:'ium',decl:'III',caso:'Genitivo plurale',funz:['specificazione','partitivo']},
+    {end:'ia',decl:'III',caso:'Nom./Acc. pl. neutro',funz:['soggetto','oggetto']},
+    {end:'x',decl:'III',caso:'Nom. singolare',funz:['soggetto','appello']},
+    {end:'uum',decl:'IV',caso:'Genitivo plurale',funz:['specificazione','partitivo']},
+    {end:'ui',decl:'IV',caso:'Dativo singolare',funz:['termine']},
+    {end:'u',decl:'IV',caso:'Abl. sing.; Nom./Acc. sing. neutro',funz:['mezzo','modo','soggetto']},
+    {end:'ei',decl:'V',caso:'Gen./Dat. singolare',funz:['specificazione','termine']},
+    {end:'erum',decl:'V',caso:'Genitivo plurale',funz:['specificazione','partitivo']},
+    {end:'ebus',decl:'V',caso:'Dat./Abl. plurale',funz:['termine','mezzo']},
+    {end:'rem',decl:'V',caso:'Accusativo singolare',funz:['oggetto']}
+  ];
+  let found=[];endings.forEach(e=>{if(word.endsWith(e.end)&&word.length>e.end.length+1)found.push(e)});
+  if(found.length===0){out.innerHTML=`<div class="result-box error">Non ho riconosciuto la desinenza di "${word}". Prova con una forma flessa (es. rosarum, regibus, puellae).</div>`;return}
+  let html=`<strong>Analisi di "${word}"</strong>\n\n`;
+  found.forEach(f=>{html+=`${f.decl} declinazione — ${f.caso}\nFunzioni: ${f.funz.join(', ')}\n\n`});
+  html+=`Trovate ${found.length} interpretazioni. Controlla il contesto!`;
+  out.innerHTML=`<div class="result-box">${html}</div>`;
+}
+function renderHelpMath(){
+  return `<button class="btn secondary" onclick="state.helpMode=null;render()" style="margin-bottom:16px;">← Indietro</button>
+    <div class="page-title"><span class="emoji">📐</span>Problema di matematica <span class="tag-ai">AI</span></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Scrivi il tuo esercizio. L'AI lo risolve passo-passo.</p>
+    <div class="help-card"><textarea class="help-input" id="mathProblem" placeholder="Es. Risolvi x² - 5x + 6 = 0\nEs. Calcola la derivata di f(x) = 3x² + 2x - 1"></textarea>
+      <button class="btn" id="mathBtn" onclick="solveMath()">✨ Risolvi passo-passo</button>
+      <div id="mathResult"></div></div>`;
+}
+async function solveMath(){
+  const p=document.getElementById('mathProblem').value.trim();
+  const out=document.getElementById('mathResult');const btn=document.getElementById('mathBtn');
+  if(!p){out.innerHTML=`<div class="result-box error">Scrivi un problema.</div>`;return}
+  if(!hasKey()){out.innerHTML=`<div class="result-box error">Manca la chiave API. Vai su Setup.</div>`;return}
+  btn.disabled=true;out.innerHTML=`<div class="loading">L'AI sta risolvendo</div>`;
+  try{
+    const prompt=`Risolvi questo problema di matematica passo-passo:\n\n"${p}"\n\nMostra TUTTI i passaggi, non solo il risultato. Spiega ogni passaggio. Indica le formule usate.`;
+    const sys=`Sei un professore di matematica del liceo scientifico. Risolvi esercizi mostrando tutti i passaggi con spiegazioni chiare. Non salti passaggi.`;
+    const text=await callGemini(prompt,sys);
+    out.innerHTML=`<div class="ai-output">${escapeHtml(text)}</div>`;
+  }catch(e){out.innerHTML=`<div class="result-box error">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+function renderHelpPhysics(){
+  return `<button class="btn secondary" onclick="state.helpMode=null;render()" style="margin-bottom:16px;">← Indietro</button>
+    <div class="page-title"><span class="emoji">⚛️</span>Problema di fisica <span class="tag-ai">AI</span></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Scrivi il tuo problema. L'AI lo risolve passo-passo.</p>
+    <div class="help-card"><textarea class="help-input" id="physProblem" placeholder="Es. Un'auto va a 72 km/h per 30 minuti. Che spazio percorre?"></textarea>
+      <button class="btn" id="physBtn" onclick="solvePhys()">✨ Risolvi passo-passo</button>
+      <div id="physResult"></div></div>`;
+}
+async function solvePhys(){
+  const p=document.getElementById('physProblem').value.trim();
+  const out=document.getElementById('physResult');const btn=document.getElementById('physBtn');
+  if(!p){out.innerHTML=`<div class="result-box error">Scrivi un problema.</div>`;return}
+  if(!hasKey()){out.innerHTML=`<div class="result-box error">Manca la chiave API. Vai su Setup.</div>`;return}
+  btn.disabled=true;out.innerHTML=`<div class="loading">L'AI sta risolvendo</div>`;
+  try{
+    const prompt=`Risolvi questo problema di fisica passo-passo:\n\n"${p}"\n\nStruttura:\n1. DATI con unità\n2. FORMULE da usare\n3. SVOLGIMENTO con calcoli\n4. RISULTATO con unità corretta\n\nSe serve, converti unità.`;
+    const sys=`Sei un professore di fisica del liceo scientifico. Risolvi problemi mostrando dati, formule, passaggi e risultato con unità di misura. Controlli sempre le unità.`;
+    const text=await callGemini(prompt,sys);
+    out.innerHTML=`<div class="ai-output">${escapeHtml(text)}</div>`;
+  }catch(e){out.innerHTML=`<div class="result-box error">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+function renderHelpEsercizi(){
+  return `<button class="btn secondary" onclick="state.helpMode=null;render()" style="margin-bottom:16px;">← Indietro</button>
+    <div class="page-title"><span class="emoji">🎯</span>Esercizi mirati <span class="tag-ai">AI</span></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Dimmi cosa ti serve e l'AI genera esercizi su misura.</p>
+    <div class="help-card"><input class="help-input" id="exSubject" placeholder="Materia: latino / matematica / fisica">
+      <input class="help-input" id="exTopic" placeholder="Argomento: es. equazioni fratte, derivate, III declinazione">
+      <input class="help-input" id="exCount" type="number" placeholder="Quanti esercizi? (es. 5)" min="1" max="20">
+      <input class="help-input" id="exLevel" placeholder="Livello: base / medio / difficile">
+      <button class="btn" id="exBtn" onclick="generateExercises()">✨ Genera esercizi</button>
+      <div id="exResult"></div></div>`;
+}
+async function generateExercises(){
+  const subj=document.getElementById('exSubject').value.trim();
+  const top=document.getElementById('exTopic').value.trim();
+  const cnt=document.getElementById('exCount').value.trim()||'5';
+  const lvl=document.getElementById('exLevel').value.trim()||'medio';
+  const out=document.getElementById('exResult');const btn=document.getElementById('exBtn');
+  if(!subj||!top){out.innerHTML=`<div class="result-box error">Compila materia e argomento.</div>`;return}
+  if(!hasKey()){out.innerHTML=`<div class="result-box error">Manca la chiave API. Vai su Setup.</div>`;return}
+  btn.disabled=true;out.innerHTML=`<div class="loading">L'AI sta generando gli esercizi</div>`;
+  try{
+    const prompt=`Genera ${cnt} esercizi di ${subj} sull'argomento "${top}", livello ${lvl}.\n\nPer ogni esercizio: numero, testo chiaro, (facoltativo) soluzione breve alla fine. Adatto a liceo scientifico.`;
+    const sys=`Sei un professore che prepara esercizi per il liceo scientifico. Generi esercizi chiari, progressivi, adatti al livello richiesto.`;
+    const text=await callGemini(prompt,sys);
+    out.innerHTML=`<div class="ai-output">${escapeHtml(text)}</div>`;
+  }catch(e){out.innerHTML=`<div class="result-box error">${escapeHtml(e.message)}</div>`}
+  btn.disabled=false;
+}
+
+// ==================== INIT ====================
+render();
+</script>
+</body>
+</html>
